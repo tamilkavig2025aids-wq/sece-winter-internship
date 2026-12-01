@@ -10,7 +10,7 @@ const About = () => {
         <StudentContext.Provider value={StudentName}>
             <Parent/>
         </StudentContext.Provider>
-       
+           
         <Count/>
     </div>
   )
