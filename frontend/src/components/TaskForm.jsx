@@ -1,14 +1,23 @@
+
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 
-const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
+const TaskForm = ({
+    formData,
+    setFormData,
+    onSubmit,
+    editing,
+    loading
+}) => {
 
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value
-        });
+        const { name, value } = e.target;
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value
+        }));
     };
 
     return (
@@ -20,11 +29,13 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                 </label>
 
                 <Input
+                    type="text"
                     name="title"
                     placeholder="Enter task title"
                     value={formData.title}
                     onChange={handleChange}
                     required
+                    disabled={loading}
                 />
             </div>
 
@@ -38,6 +49,7 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     placeholder="Enter description"
                     value={formData.description}
                     onChange={handleChange}
+                    disabled={loading}
                 />
             </div>
 
@@ -50,6 +62,7 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     name="priority"
                     value={formData.priority}
                     onChange={handleChange}
+                    disabled={loading}
                     className="w-full rounded-md border p-2 bg-background"
                 >
                     <option value="low">Low</option>
@@ -67,6 +80,7 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                     name="status"
                     value={formData.status}
                     onChange={handleChange}
+                    disabled={loading}
                     className="w-full rounded-md border p-2 bg-background"
                 >
                     <option value="pending">Pending</option>
@@ -75,12 +89,21 @@ const TaskForm =({ formData, setFormData, onSubmit, editing })=> {
                 </select>
             </div>
 
-            <Button type="submit" className="w-full">
-                {editing ? "Update Task" : "Add Task"}
+            <Button
+                type="submit"
+                className="w-full"
+                disabled={loading}
+            >
+                {loading
+                    ? "Please wait..."
+                    : editing
+                        ? "Update Task"
+                        : "Add Task"
+                }
             </Button>
 
         </form>
     );
-}
+};
 
 export default TaskForm;
