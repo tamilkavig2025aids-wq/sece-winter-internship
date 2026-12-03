@@ -15,7 +15,7 @@ const app = express();
 // CORS Configuration
 app.use(
     cors({
-        origin: 'http://localhost:5173',
+        origin: 'http://localhost:5174',
         credentials: true,
     })
 );
@@ -41,6 +41,7 @@ app.use('/tasks', require('./routes/taskRoutes'));
 
 // Upload Routes
 app.use('/api', require('./routes/uploadRoutes'));
+app.use('/ai',require('./routes/aiRoutes'))
 
 // API Test Route
 app.get('/api', (req, res) => {
