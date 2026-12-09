@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-    baseURL: 'http://sece-winter-internship.onrender.com' || 'https://localhost:3000',
+    baseURL: 'https://sece-winter-internship.onrender.com',
     withCredentials: true,
 });
 
