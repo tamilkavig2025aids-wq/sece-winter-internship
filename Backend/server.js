@@ -13,7 +13,9 @@ const { Server } = require('socket.io');
 const app = express();
 
 app.use(cors({
-    origin: 'https://sece-winter-internship.vercel.app/',
+
+    origin:[ 'https://sece-winter-internship.vercel.app/','https://localhost:5173'],
+
     credentials: true
 }));
 
@@ -42,7 +44,7 @@ const startServer = async () => {
 
     const io = new Server(server, {
         cors: {
-            origin: 'https://sece-winter-internship.vercel.app/',
+            origin: 'https://sece-winter-internship.vercel.app',
             credentials: true
         }
     });
