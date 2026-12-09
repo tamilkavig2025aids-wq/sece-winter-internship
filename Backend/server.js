@@ -12,10 +12,14 @@ const { Server } = require('socket.io');
 
 const app = express();
 
+const allowedOrigins = [
+    'https://sece-winter-internship.vercel.app',
+    'http://localhost:5173',
+    'http://localhost:5174'
+];
+
 app.use(cors({
-
-    origin:[ 'https://sece-winter-internship.vercel.app/','https://localhost:5173'],
-
+    origin: allowedOrigins,
     credentials: true
 }));
 
@@ -35,7 +39,7 @@ app.get('/api', (req, res) => {
 
 app.use(errorHandler);
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const startServer = async () => {
     await connectDB();
@@ -44,7 +48,7 @@ const startServer = async () => {
 
     const io = new Server(server, {
         cors: {
-            origin: 'https://sece-winter-internship.vercel.app',
+            origin: allowedOrigins,
             credentials: true
         }
     });
