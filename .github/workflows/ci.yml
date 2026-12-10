@@ -1,34 +1,83 @@
+
 name: CI Pipeline
 
-# 1. Triggers: When should this workflow run?
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
-  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+    branches: [main]
+  workflow_dispatch:
 
-# 2. Jobs: What tasks should be executed?
 jobs:
-  build-and-test:
-    # Choose the virtual machine environment
+  backend-test:
+    name: Backend Tests
     runs-on: ubuntu-latest
 
-    # 3. Steps: Sequential commands or pre-built actions
     steps:
-      # Downloads your repository code onto the runner
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Example: Setting up Node.js (replace with Python, Java, etc., as needed)
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
+          cache: npm
+          cache-dependency-path: Backend/package-lock.json
 
-      # Run terminal commands
-    
-      - name: Install dependencies and test
-        run: |
-          npm install
-          npm test
+      - name: Install backend dependencies
+        working-directory: Backend
+        run: npm ci
+
+      - name: Run backend tests
+        working-directory: Backend
+        run: npm test
+
+  frontend-build:
+    name: Frontend Build and Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Run ESLint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+  supertest:
+    name: Supertest Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: supertest/package-lock.json
+
+      - name: Install test dependencies
+        working-directory: supertest
+        run: npm ci
+
+      - name: Run Supertest tests
+        working-directory: supertest
+        run: npm test
