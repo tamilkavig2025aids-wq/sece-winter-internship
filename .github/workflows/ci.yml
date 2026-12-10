@@ -27,10 +27,10 @@ jobs:
       - name: Install backend dependencies
         working-directory: Backend
         run: npm ci
-
       - name: Run backend tests
-        working-directory: Backend
         run: npm test
+        env:
+          OPENROUTER_API_KEY: test-key-for-ci
 
   frontend-build:
     name: Frontend Build and Lint
