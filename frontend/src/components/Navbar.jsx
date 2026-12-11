@@ -13,6 +13,7 @@ const Navbar = () => {
         <Link to="/contact">Contact</Link>
         <Link to="/ai">AI</Link>
         <Link to="/chat">Chat</Link>
+        <Link to="/pdf-chat">PDF Chat</Link>
         <Link to="/login">Login</Link>
         <Link to="/register">Register</Link>
       </div>

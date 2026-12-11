@@ -17,7 +17,7 @@ import Login from './components/Login'
 import AIChat from './pages/AIChat'
 import SocketDemo from './SocketDemo'
 import Chat from './components/Chat'
-
+import PDFChat from './pages/PDFChat'
 
 const App = () => {
   let name = "test"
@@ -35,6 +35,7 @@ const App = () => {
         <Route path="/task" Component={Task} />
         <Route path="/chat" Component={Chat}/>
         <Route path="/login" Component={Login} />
+        <Route path="/pdf-chat" Component={PDFChat} />
         <Route path="/ai" Component={AIChat} />
         <Route path="/register" Component={Register} />
         <Route path="/products" Component={Products} />

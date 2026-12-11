@@ -32,7 +32,7 @@ app.use('/auth', require('./routes/authRoutes'));
 app.use('/tasks', require('./routes/taskRoutes'));
 app.use('/api', require('./routes/uploadRoutes'));
 app.use('/ai', require('./routes/aiRoutes'));
-
+app.use('/pdf-chat', require('./routes/pdfChatRoutes'));
 app.get('/api', (req, res) => {
     res.send('Get API working successfully!');
 });
